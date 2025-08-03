@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Verb & Auxiliary Verb Learning App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .pattern-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .correct {
+            background-color: #10b981 !important;
+            color: white;
+        }
+        
+        .incorrect {
+            background-color: #ef4444 !important;
+            color: white;
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">📚</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">Main Verb & Auxiliary Verb</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 bg-green-100 px-3 py-1 rounded-full">
+                        <span class="text-green-600 font-medium">Progress:</span>
+                        <span id="overall-progress" class="text-green-700 font-bold">0%</span>
+                    </div>
+                    <button onclick="showHome()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        🏠 Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Page -->
+        <div id="home-page" class="fade-in">
+            <!-- Hero Section -->
+            <div class="text-center mb-12">
+                <div class="mb-8">
+                    <img src="https://raw.githubusercontent.com/mathnology/Penelitian-Relevan/refs/heads/main/gif%20mathnology.gif" 
+                         alt="Mathnology Learning" 
+                         class="mx-auto w-48 h-48 md:w-64 md:h-64 object-contain rounded-2xl shadow-lg">
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+                    Master Main Verb & Auxiliary Verb
+                </h2>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Pelajari perbedaan dan penggunaan Main Verb dan Auxiliary Verb dalam bahasa Inggris dengan cara yang mudah dan menyenangkan. 
+                    Dilengkapi dengan contoh, latihan, dan kuis interaktif!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showLearning()" class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105">
+                        🎓 Mulai Belajar
+                    </button>
+                    <button onclick="showQuiz()" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all transform hover:scale-105">
+                        🧠 Latihan Soal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="text-4xl mb-4">📖</div>
+                    <h3 class="text-xl font-semibold mb-2">Materi Lengkap</h3>
+                    <p class="text-gray-600">5 pola kalimat dasar dengan penjelasan detail dan contoh yang mudah dipahami</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-semibold mb-2">Latihan Interaktif</h3>
+                    <p class="text-gray-600">Kuis dan latihan soal untuk menguji pemahaman Anda</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg text-center">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-semibold mb-2">Responsive Design</h3>
+                    <p class="text-gray-600">Dapat diakses dengan nyaman di laptop, tablet, dan smartphone</p>
+                </div>
+            </div>
+
+            <!-- Quick Overview -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-center mb-8">Materi yang Akan Dipelajari</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-blue-800 mb-3 text-lg">Main Verb (Kata Kerja Utama)</h4>
+                        <p class="text-sm text-blue-600 mb-2">Kata kerja yang menyatakan tindakan atau keadaan utama dalam kalimat</p>
+                        <p class="text-xs text-gray-600">Contoh: "She runs every morning"</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-green-800 mb-3 text-lg">Auxiliary Verb (Kata Kerja Bantu)</h4>
+                        <p class="text-sm text-green-600 mb-2">Kata kerja yang membantu main verb untuk membentuk tenses, mood, atau voice</p>
+                        <p class="text-xs text-gray-600">Contoh: "She is running now"</p>
+                    </div>
+                </div>
+                <div class="mt-8 grid md:grid-cols-3 gap-4">
+                    <div class="bg-purple-50 p-4 rounded-xl text-center">
+                        <h5 class="font-semibold text-purple-800 mb-2">Primary Auxiliaries</h5>
+                        <p class="text-sm text-purple-600">be, have, do</p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-xl text-center">
+                        <h5 class="font-semibold text-orange-800 mb-2">Modal Auxiliaries</h5>
+                        <p class="text-sm text-orange-600">can, will, must, should</p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-xl text-center">
+                        <h5 class="font-semibold text-red-800 mb-2">Semi-Modals</h5>
+                        <p class="text-sm text-red-600">ought to, used to, need</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Page -->
+        <div id="learning-page" class="hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Materi Pembelajaran</h2>
+                    <div class="bg-white px-4 py-2 rounded-lg shadow">
+                        <span class="text-sm text-gray-600">Progress: </span>
+                        <span id="learning-progress" class="font-bold text-blue-600">0/5</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="learning-progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-3 rounded-full progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Topic Navigation -->
+            <div class="flex flex-wrap gap-2 mb-8 justify-center">
+                <button onclick="showPattern(1)" id="pattern-btn-1" class="pattern-nav-btn bg-blue-500 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                    Main Verb
+                </button>
+                <button onclick="showPattern(2)" id="pattern-btn-2" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Primary Auxiliaries
+                </button>
+                <button onclick="showPattern(3)" id="pattern-btn-3" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Modal Auxiliaries
+                </button>
+                <button onclick="showPattern(4)" id="pattern-btn-4" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Semi-Modals
+                </button>
+                <button onclick="showPattern(5)" id="pattern-btn-5" class="pattern-nav-btn bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    Kombinasi Verbs
+                </button>
+            </div>
+
+            <!-- Pattern Content -->
+            <div id="pattern-content" class="bg-white rounded-2xl shadow-lg p-8">
+                <!-- Pattern content will be loaded here -->
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex justify-between mt-8">
+                <button onclick="previousPattern()" id="prev-btn" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors disabled:opacity-50" disabled>
+                    ← Sebelumnya
+                </button>
+                <button onclick="nextPattern()" id="next-btn" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                    Selanjutnya →
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="hidden">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Latihan Soal</h2>
+                    <div class="bg-white px-4 py-2 rounded-lg shadow">
+                        <span class="text-sm text-gray-600">Soal: </span>
+                        <span id="quiz-progress" class="font-bold text-green-600">1/10</span>
+                    </div>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-green-500 to-emerald-600 h-3 rounded-full progress-bar" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Content -->
+            <div id="quiz-content" class="bg-white rounded-2xl shadow-lg p-8">
+                <!-- Quiz content will be loaded here -->
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="hidden bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h3 class="text-2xl font-bold mb-4">Selamat! Kuis Selesai</h3>
+                <div class="text-4xl font-bold mb-4">
+                    <span id="final-score" class="text-green-600">0</span>/10
+                </div>
+                <p id="score-message" class="text-lg text-gray-600 mb-6"></p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="restartQuiz()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        🔄 Ulangi Kuis
+                    </button>
+                    <button onclick="showHome()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        🏠 Kembali ke Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-16">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center">
+                <p class="text-gray-600 font-medium">2025 Mathnology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let currentPattern = 1;
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let completedPatterns = new Set();
+        let selectedAnswer = null;
+
+        // Verb data
+        const patterns = {
+            1: {
+                title: "Main Verb (Kata Kerja Utama)",
+                description: "Kata kerja yang menyatakan tindakan atau keadaan utama dalam kalimat.",
+                explanation: "Main verb adalah kata kerja yang membawa makna utama dalam kalimat. Main verb dapat berdiri sendiri atau dibantu oleh auxiliary verb. Main verb dapat berupa action verb (kata kerja tindakan) atau linking verb (kata kerja penghubung).",
+                structure: "Main Verb dapat berupa: Action Verb atau Linking Verb",
+                examples: [
+                    { sentence: "She runs every morning.", breakdown: "runs = main verb (action)", meaning: "Dia berlari setiap pagi." },
+                    { sentence: "They study English.", breakdown: "study = main verb (action)", meaning: "Mereka belajar bahasa Inggris." },
+                    { sentence: "He is a teacher.", breakdown: "is = main verb (linking)", meaning: "Dia adalah seorang guru." },
+                    { sentence: "The food tastes delicious.", breakdown: "tastes = main verb (linking)", meaning: "Makanan itu rasanya lezat." },
+                    { sentence: "We live in Jakarta.", breakdown: "live = main verb (action)", meaning: "Kami tinggal di Jakarta." }
+                ],
+                tips: [
+                    "Action verbs menunjukkan tindakan: run, eat, write, read, play",
+                    "Linking verbs menghubungkan subjek dengan complement: be, seem, become, taste, feel",
+                    "Main verb dapat berubah bentuk sesuai tense dan subject"
+                ]
+            },
+            2: {
+                title: "Primary Auxiliaries (be, have, do)",
+                description: "Kata kerja bantu utama yang membantu membentuk tenses dan konstruksi gramatikal.",
+                explanation: "Primary auxiliaries adalah kata kerja bantu utama yang terdiri dari be, have, dan do. Mereka membantu main verb untuk membentuk berbagai tenses, passive voice, questions, dan negations.",
+                structure: "Auxiliary + Main Verb",
+                examples: [
+                    { sentence: "She is reading a book.", breakdown: "is (aux) + reading (main verb)", meaning: "Dia sedang membaca buku." },
+                    { sentence: "They have finished their work.", breakdown: "have (aux) + finished (main verb)", meaning: "Mereka telah menyelesaikan pekerjaan mereka." },
+                    { sentence: "Do you like coffee?", breakdown: "Do (aux) + like (main verb)", meaning: "Apakah kamu suka kopi?" },
+                    { sentence: "The house was built in 1990.", breakdown: "was (aux) + built (main verb)", meaning: "Rumah itu dibangun pada tahun 1990." },
+                    { sentence: "I don't understand.", breakdown: "don't (aux) + understand (main verb)", meaning: "Saya tidak mengerti." }
+                ],
+                tips: [
+                    "BE: digunakan untuk continuous tenses dan passive voice",
+                    "HAVE: digunakan untuk perfect tenses",
+                    "DO: digunakan untuk questions, negations, dan emphasis"
+                ]
+            },
+            3: {
+                title: "Modal Auxiliaries (can, will, must, should, etc.)",
+                description: "Kata kerja bantu yang menyatakan kemampuan, kemungkinan, kewajiban, atau sikap.",
+                explanation: "Modal auxiliaries adalah kata kerja bantu yang mengekspresikan mood atau attitude terhadap tindakan. Mereka tidak berubah bentuk dan selalu diikuti oleh infinitive tanpa 'to'.",
+                structure: "Modal + Base Form of Verb",
+                examples: [
+                    { sentence: "I can swim.", breakdown: "can (modal) + swim (base form)", meaning: "Saya bisa berenang." },
+                    { sentence: "You should study harder.", breakdown: "should (modal) + study (base form)", meaning: "Kamu harus belajar lebih giat." },
+                    { sentence: "It will rain tomorrow.", breakdown: "will (modal) + rain (base form)", meaning: "Besok akan hujan." },
+                    { sentence: "We must finish this project.", breakdown: "must (modal) + finish (base form)", meaning: "Kita harus menyelesaikan proyek ini." },
+                    { sentence: "She might come to the party.", breakdown: "might (modal) + come (base form)", meaning: "Dia mungkin datang ke pesta." }
+                ],
+                tips: [
+                    "Modal tidak berubah bentuk untuk semua subject",
+                    "Setelah modal selalu menggunakan base form verb",
+                    "Modal mengekspresikan: ability (can), possibility (may, might), obligation (must, should)"
+                ]
+            },
+            4: {
+                title: "Semi-Modals (ought to, used to, need, dare)",
+                description: "Kata kerja yang memiliki karakteristik modal tetapi dengan struktur yang berbeda.",
+                explanation: "Semi-modals adalah kata kerja yang memiliki makna seperti modal tetapi strukturnya berbeda. Beberapa semi-modal diikuti oleh 'to' + infinitive, dan beberapa dapat berubah bentuk.",
+                structure: "Semi-Modal + to + Infinitive (untuk sebagian besar)",
+                examples: [
+                    { sentence: "You ought to be more careful.", breakdown: "ought to (semi-modal) + be (infinitive)", meaning: "Kamu seharusnya lebih hati-hati." },
+                    { sentence: "I used to live in Bandung.", breakdown: "used to (semi-modal) + live (infinitive)", meaning: "Dulu saya tinggal di Bandung." },
+                    { sentence: "You need to finish your homework.", breakdown: "need to (semi-modal) + finish (infinitive)", meaning: "Kamu perlu menyelesaikan PR-mu." },
+                    { sentence: "How dare you say that!", breakdown: "dare (semi-modal) + say (base form)", meaning: "Beraninya kamu mengatakan itu!" },
+                    { sentence: "I would rather stay home.", breakdown: "would rather (semi-modal) + stay (base form)", meaning: "Saya lebih suka tinggal di rumah." }
+                ],
+                tips: [
+                    "Sebagian besar semi-modal diikuti 'to + infinitive'",
+                    "Used to hanya digunakan untuk kebiasaan di masa lalu",
+                    "Need dapat berfungsi sebagai modal atau main verb"
+                ]
+            },
+            5: {
+                title: "Kombinasi Main Verb dan Auxiliary Verb",
+                description: "Penggunaan auxiliary verb bersama main verb dalam berbagai konstruksi.",
+                explanation: "Dalam bahasa Inggris, auxiliary verb dan main verb sering dikombinasikan untuk membentuk tenses yang kompleks, passive voice, dan konstruksi gramatikal lainnya. Pemahaman kombinasi ini penting untuk membuat kalimat yang benar.",
+                structure: "Auxiliary + Auxiliary + Main Verb (untuk konstruksi kompleks)",
+                examples: [
+                    { sentence: "She has been working here for 5 years.", breakdown: "has (aux) + been (aux) + working (main)", meaning: "Dia telah bekerja di sini selama 5 tahun." },
+                    { sentence: "The project will have been completed by next month.", breakdown: "will (modal) + have (aux) + been (aux) + completed (main)", meaning: "Proyek itu akan telah selesai bulan depan." },
+                    { sentence: "You should have studied harder.", breakdown: "should (modal) + have (aux) + studied (main)", meaning: "Kamu seharusnya belajar lebih giat." },
+                    { sentence: "The letter might have been delivered.", breakdown: "might (modal) + have (aux) + been (aux) + delivered (main)", meaning: "Surat itu mungkin sudah dikirim." },
+                    { sentence: "I would be studying if I were you.", breakdown: "would (modal) + be (aux) + studying (main)", meaning: "Saya akan belajar jika saya jadi kamu." }
+                ],
+                tips: [
+                    "Urutan: Modal + Perfect Auxiliary + Progressive Auxiliary + Main Verb",
+                    "Tidak semua kombinasi mungkin atau umum digunakan",
+                    "Perhatikan bentuk verb yang tepat setelah setiap auxiliary"
+                ]
+            }
+        };
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Dalam kalimat 'She runs every morning', kata 'runs' berfungsi sebagai:",
+                options: ["Auxiliary verb", "Main verb", "Modal verb", "Semi-modal"],
+                correct: 1,
+                explanation: "'Runs' adalah main verb karena menyatakan tindakan utama yang dilakukan subjek."
+            },
+            {
+                question: "Manakah yang merupakan primary auxiliary verb?",
+                options: ["can", "should", "have", "ought to"],
+                correct: 2,
+                explanation: "'Have' adalah primary auxiliary verb bersama dengan 'be' dan 'do'."
+            },
+            {
+                question: "Dalam kalimat 'I can swim', kata 'can' berfungsi sebagai:",
+                options: ["Main verb", "Primary auxiliary", "Modal auxiliary", "Semi-modal"],
+                correct: 2,
+                explanation: "'Can' adalah modal auxiliary yang menyatakan kemampuan."
+            },
+            {
+                question: "Identifikasi auxiliary verb dalam kalimat: 'They have finished their homework.'",
+                options: ["They", "have", "finished", "homework"],
+                correct: 1,
+                explanation: "'Have' adalah auxiliary verb yang membantu membentuk present perfect tense."
+            },
+            {
+                question: "Manakah yang merupakan contoh semi-modal?",
+                options: ["will", "must", "used to", "do"],
+                correct: 2,
+                explanation: "'Used to' adalah semi-modal yang digunakan untuk menyatakan kebiasaan di masa lalu."
+            },
+            {
+                question: "Dalam kalimat 'She is reading a book', berapa banyak verb yang ada?",
+                options: ["1", "2", "3", "4"],
+                correct: 1,
+                explanation: "Ada 2 verb: 'is' (auxiliary verb) dan 'reading' (main verb)."
+            },
+            {
+                question: "Modal auxiliary selalu diikuti oleh:",
+                options: ["Past participle", "Present participle", "Base form verb", "Infinitive with to"],
+                correct: 2,
+                explanation: "Modal auxiliary selalu diikuti oleh base form verb (infinitive tanpa 'to')."
+            },
+            {
+                question: "Manakah yang BUKAN fungsi dari auxiliary verb 'do'?",
+                options: ["Membentuk pertanyaan", "Membentuk kalimat negatif", "Membentuk passive voice", "Memberikan penekanan"],
+                correct: 2,
+                explanation: "Auxiliary verb 'do' tidak digunakan untuk membentuk passive voice. Passive voice menggunakan 'be'."
+            },
+            {
+                question: "Dalam kalimat 'You ought to study harder', struktur yang benar adalah:",
+                options: ["Modal + base form", "Semi-modal + infinitive", "Auxiliary + main verb", "Main verb saja"],
+                correct: 1,
+                explanation: "'Ought to' adalah semi-modal yang diikuti oleh infinitive (to + base form)."
+            },
+            {
+                question: "Berapa auxiliary verb dalam kalimat: 'The work will have been completed'?",
+                options: ["1", "2", "3", "4"],
+                correct: 2,
+                explanation: "Ada 3 auxiliary verb: 'will' (modal), 'have' (perfect auxiliary), dan 'been' (passive auxiliary)."
+            }
+        ];
+
+        // Initialize app
+        function init() {
+            showHome();
+            updateOverallProgress();
+        }
+
+        // Navigation functions
+        function showHome() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('learning-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+        }
+
+        function showLearning() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('learning-page').classList.remove('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+            showPattern(1);
+        }
+
+        function showQuiz() {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('learning-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            startQuiz();
+        }
+
+        // Pattern functions
+        function showPattern(patternNum) {
+            currentPattern = patternNum;
+            const pattern = patterns[patternNum];
+            
+            // Update navigation buttons
+            document.querySelectorAll('.pattern-nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('bg-gray-300', 'text-gray-700');
+            });
+            document.getElementById(`pattern-btn-${patternNum}`).classList.remove('bg-gray-300', 'text-gray-700');
+            document.getElementById(`pattern-btn-${patternNum}`).classList.add('bg-blue-500', 'text-white');
+            
+            // Update content
+            const content = `
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">${pattern.title}</h3>
+                    <p class="text-lg text-gray-600 mb-6">${pattern.description}</p>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl mb-8">
+                        <h4 class="text-lg font-semibold text-blue-800 mb-3">📝 Penjelasan</h4>
+                        <p class="text-blue-700">${pattern.explanation}</p>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl mb-8">
+                        <h4 class="text-lg font-semibold text-green-800 mb-3">🏗️ Struktur</h4>
+                        <div class="text-2xl font-bold text-green-700 text-center py-4 bg-white rounded-lg">
+                            ${pattern.structure}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl mb-8">
+                        <h4 class="text-lg font-semibold text-purple-800 mb-4">💡 Contoh Kalimat</h4>
+                        <div class="space-y-4">
+                            ${pattern.examples.map(example => `
+                                <div class="bg-white p-4 rounded-lg border-l-4 border-purple-400">
+                                    <div class="font-semibold text-gray-800 mb-1">${example.sentence}</div>
+                                    <div class="text-sm text-purple-600 mb-1">${example.breakdown}</div>
+                                    <div class="text-sm text-gray-600 italic">${example.meaning}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-6 rounded-xl">
+                        <h4 class="text-lg font-semibold text-orange-800 mb-3">💡 Tips Penting</h4>
+                        <ul class="space-y-2">
+                            ${pattern.tips.map(tip => `
+                                <li class="flex items-start">
+                                    <span class="text-orange-500 mr-2">•</span>
+                                    <span class="text-orange-700">${tip}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="mt-8 text-center">
+                        <button onclick="markPatternComplete(${patternNum})" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            ✅ Tandai Selesai
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('pattern-content').innerHTML = content;
+            
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = patternNum === 1;
+            document.getElementById('next-btn').disabled = patternNum === 5;
+            
+            updateLearningProgress();
+        }
+
+        function nextPattern() {
+            if (currentPattern < 5) {
+                showPattern(currentPattern + 1);
+            }
+        }
+
+        function previousPattern() {
+            if (currentPattern > 1) {
+                showPattern(currentPattern - 1);
+            }
+        }
+
+        function markPatternComplete(patternNum) {
+            completedPatterns.add(patternNum);
+            updateLearningProgress();
+            updateOverallProgress();
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '✅ Selesai!';
+            button.classList.remove('bg-green-500', 'hover:bg-green-600');
+            button.classList.add('bg-gray-400');
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('bg-gray-400');
+                button.classList.add('bg-green-500', 'hover:bg-green-600');
+                button.disabled = false;
+            }, 2000);
+        }
+
+        function updateLearningProgress() {
+            const completed = completedPatterns.size;
+            const total = 5;
+            const percentage = (completed / total) * 100;
+            
+            document.getElementById('learning-progress').textContent = `${completed}/${total}`;
+            document.getElementById('learning-progress-bar').style.width = `${percentage}%`;
+        }
+
+        function updateOverallProgress() {
+            const completed = completedPatterns.size;
+            const total = 5;
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('overall-progress').textContent = `${percentage}%`;
+        }
+
+        // Quiz functions
+        function startQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            const question = quizQuestions[currentQuizQuestion];
+            const progress = ((currentQuizQuestion + 1) / quizQuestions.length) * 100;
+            
+            document.getElementById('quiz-progress').textContent = `${currentQuizQuestion + 1}/${quizQuestions.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+            
+            const content = `
+                <div class="fade-in">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">
+                        Soal ${currentQuizQuestion + 1}: ${question.question}
+                    </h3>
+                    
+                    <div class="space-y-3 mb-8">
+                        ${question.options.map((option, index) => `
+                            <button onclick="selectAnswer(${index})" 
+                                    class="quiz-option w-full text-left p-4 border-2 border-gray-200 rounded-lg hover:border-blue-300 transition-colors"
+                                    id="option-${index}">
+                                <span class="font-medium">${String.fromCharCode(65 + index)}.</span> ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="quiz-explanation" class="hidden bg-blue-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-semibold text-blue-800 mb-2">💡 Penjelasan:</h4>
+                        <p class="text-blue-700">${question.explanation}</p>
+                    </div>
+                    
+                    <div class="flex justify-between">
+                        <button onclick="previousQuizQuestion()" 
+                                class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors ${currentQuizQuestion === 0 ? 'opacity-50 cursor-not-allowed' : ''}"
+                                ${currentQuizQuestion === 0 ? 'disabled' : ''}>
+                            ← Sebelumnya
+                        </button>
+                        
+                        <button onclick="submitAnswer()" 
+                                id="submit-btn"
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors opacity-50 cursor-not-allowed"
+                                disabled>
+                            ${currentQuizQuestion === quizQuestions.length - 1 ? 'Selesai' : 'Selanjutnya →'}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('quiz-content').innerHTML = content;
+        }
+
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            
+            // Reset all options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('border-blue-500', 'bg-blue-50');
+            });
+            
+            // Highlight selected option
+            const selectedOption = document.getElementById(`option-${answerIndex}`);
+            selectedOption.classList.add('border-blue-500', 'bg-blue-50');
+            
+            // Enable submit button
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        function submitAnswer() {
+            if (selectedAnswer === null) return;
+            
+            const question = quizQuestions[currentQuizQuestion];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            if (isCorrect) {
+                quizScore++;
+            }
+            
+            // Show correct/incorrect feedback
+            document.querySelectorAll('.quiz-option').forEach((option, index) => {
+                if (index === question.correct) {
+                    option.classList.add('correct');
+                } else if (index === selectedAnswer && !isCorrect) {
+                    option.classList.add('incorrect');
+                }
+                option.disabled = true;
+            });
+            
+            // Show explanation
+            document.getElementById('quiz-explanation').classList.remove('hidden');
+            
+            // Update submit button
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.onclick = nextQuizQuestion;
+            submitBtn.textContent = currentQuizQuestion === quizQuestions.length - 1 ? 'Lihat Hasil' : 'Selanjutnya →';
+        }
+
+        function nextQuizQuestion() {
+            if (currentQuizQuestion < quizQuestions.length - 1) {
+                currentQuizQuestion++;
+                selectedAnswer = null;
+                showQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function previousQuizQuestion() {
+            if (currentQuizQuestion > 0) {
+                currentQuizQuestion--;
+                selectedAnswer = null;
+                showQuizQuestion();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = 'Luar biasa! Anda sangat menguasai materi ini! 🌟';
+            } else if (percentage >= 70) {
+                message = 'Bagus! Anda sudah cukup memahami materi ini! 👍';
+            } else if (percentage >= 50) {
+                message = 'Tidak buruk! Masih perlu sedikit latihan lagi. 💪';
+            } else {
+                message = 'Jangan menyerah! Coba pelajari materi lagi dan ulangi kuis. 📚';
+            }
+            
+            document.getElementById('final-score').textContent = quizScore;
+            document.getElementById('score-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            selectedAnswer = null;
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            showQuizQuestion();
+        }
+
+        // Initialize app when page loads
+        window.onload = init;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9693b9c7b57240b8',t:'MTc1NDIwMjIwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
